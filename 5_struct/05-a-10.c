@@ -1,9 +1,8 @@
 /* explain why this code is incorrect.
 
 p = (struct point *)malloc(sizeof(struct point));
-によってヒープ領域にメモリを確保したが、使い終わったら
-free(p);
-によって解放していない。
+によってヒープ領域にメモリを確保したが、使い終わったあと、
+free(p);によって解放していない。
 
 */
 #include <stdio.h>

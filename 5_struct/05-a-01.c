@@ -8,7 +8,19 @@ struct mydate {
 };
 
 void printdate(struct mydate date) {
-  printf("%04d/%02d/%02d\n", date.year, date.month, date.date);
+  // month validation
+  if (date.month < 1 || date.month > 12) {
+    printf("invalid month\n");
+    return;
+  }
+
+  // date validation
+  if (date.date < 1 || date.date > 31) {
+    printf("invalid date\n");
+    return;
+  }
+
+  printf("%04d/%02d/%2d\n", date.year, date.month, date.date);
 }
 
 int main(void) {

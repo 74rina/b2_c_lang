@@ -10,9 +10,8 @@ struct vec3 {
 
 // 体積計算
 float get_volume(struct vec3 a, struct vec3 b, struct vec3 c) {
-  return (a.x * (b.y * c.z - b.z * c.y) - a.y * (b.x * c.z - b.z * c.x) +
-          a.z * (b.x * c.y - b.y * c.x)) /
-         6.0;
+  return abs(a.x * (b.y * c.z - b.z * c.y) - a.y * (b.x * c.z - b.z * c.x) +
+             a.z * (b.x * c.y - b.y * c.x));
 }
 
 int main() {

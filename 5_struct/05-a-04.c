@@ -9,13 +9,14 @@ struct circle {
 };
 
 int circle_intersect(struct circle *c1, struct circle *c2) {
-  // 2円の中心間距離と半径の和の大小比較
+  // 2円の中心間距離と半径の和・差の大小比較
   float center_dist = sqrt(pow(c2->x - c1->x, 2) + pow(c2->y - c1->y, 2));
   float sum_radius = (float)(c1->r + c2->r);
+  float diff_radius = (float)abs(c1->r - c2->r);
 
-  if (center_dist == sum_radius) {
+  if (center_dist == sum_radius || center_dist == diff_radius) {
     return 1;
-  } else if (center_dist < sum_radius) {
+  } else if (center_dist < sum_radius && center_dist > diff_radius) {
     return 2;
   } else {
     return 0;

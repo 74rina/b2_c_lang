@@ -1,7 +1,6 @@
 /* explain why this code is incorrect.
 
-free(p);
-を実行したあとに、p のメンバ変数へアクセスしているため、
+free(p); の実行後、print_pointe(p); でpのメンバ変数へアクセスしているため、
 解放済みのメモリにアクセスしていることになる（Use After Free）。
 
 */
