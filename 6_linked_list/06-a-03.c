@@ -42,7 +42,7 @@ void printasc(struct data_t *p) {
 
 // 降順で表示
 void printdsc(struct data_t *p) {
-  while (p->next != NULL) {
+  while (p != NULL && p->next != NULL) {
     p = p->next;
   }
   while (p != NULL) {

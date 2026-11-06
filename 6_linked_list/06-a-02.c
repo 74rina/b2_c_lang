@@ -20,20 +20,20 @@ void insert(struct data_t *p, struct data_t *w) {
 
 // head を受け取る
 void printall(struct data_t *p) {
-  struct data_t *cur = NULL;
-  cur = p;
+  // 先頭要素の直前にある番兵ノードで走査を止める
+  struct data_t *sentinel = p->prev;
+  struct data_t *cur = p;
 
-  while (cur != NULL) {
-    printf("[p: %p, bp: %p, fp: %p, data: %d]\n", &cur, &cur->prev, &cur->next,
-           cur->data);
+  while (cur != sentinel) {
+    printf("[p: %p, bp: %p, fp: %p, data: %d]\n", (void *)cur,
+           (void *)cur->prev, (void *)cur->next, cur->data);
     cur = cur->next;
   }
 }
 
 int main() {
-  struct data_t *head = NULL;
-  struct data_t *cur = NULL;
-  cur = head;
+  struct data_t sentinel;
+  sentinel.next = sentinel.prev = &sentinel;
 
   int d;
   for (; scanf("%d", &d) != EOF;) {
@@ -42,24 +42,15 @@ int main() {
       return 1;
     }
     num->data = d;
-    num->prev = NULL;
-    num->next = NULL;
-
-    if (head == NULL) {
-      // 最初の要素を受け付ける
-      head = num;
-    } else {
-      insert(num, cur);
-    }
-    cur = num;
+    insert(&sentinel, num);
   }
 
   // EOFが来たら
-  printall(head);
+  printall(sentinel.next);
 
   // メモリ解放
-  cur = head;
-  while (cur != NULL) {
+  struct data_t *cur = sentinel.next;
+  while (cur != &sentinel) {
     struct data_t *nxt = cur->next; // cur->nextを退避させる
     free(cur);
     cur = nxt;
