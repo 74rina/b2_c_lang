@@ -56,8 +56,8 @@ int main() {
   // メモリ解放
   cur = head;
   while (cur != NULL) {
-    struct number *next = cur->next;
+    struct number *nxt = cur->next;
     free(cur);
-    cur = next;
+    cur = nxt;
   }
 }
