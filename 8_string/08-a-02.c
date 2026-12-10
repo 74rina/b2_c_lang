@@ -1,7 +1,7 @@
 #include <stdio.h>
 
 void reverse_upper_lower(char *p) {
-  while (*p != '\0') {
+  while (*p != '\0' && *p != '\n') {
     if (*p >= 'a' && *p <= 'z') {
       printf("%c", *p - ('a' - 'A'));
     } else if (*p >= 'A' && *p <= 'Z') {
